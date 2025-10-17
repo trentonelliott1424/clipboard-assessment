@@ -1,0 +1,63 @@
+<template>
+    <lightning-card title="Nearby Facilities by Radius" icon-name="standard:account">
+        <div class="slds-var-p-horizontal_small slds-var-p-vertical_small">
+            <div class="slds-grid slds-gutters slds-wrap">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <lightning-input
+                        type="number"
+                        label="Radius (miles)"
+                        value={radius}
+                        min="1"
+                        max="500"
+                        step="1"
+                        onchange={handleRadiusChange}
+                    ></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <lightning-input
+                        type="number"
+                        label="Max results"
+                        value={maxResults}
+                        min="1"
+                        max="200"
+                        step="1"
+                        onchange={handleMaxResultsChange}
+                    ></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-align_absolute-center slds-var-p-top_large">
+                    <lightning-button
+                        variant="brand"
+                        label="Find nearby"
+                        onclick={handleSearch}
+                        disabled={loading}
+                    ></lightning-button>
+                </div>
+            </div>
+
+            <template if:true={error}>
+                <div class="slds-text-color_error slds-var-m-top_small">{error}</div>
+            </template>
+
+            <template if:true={loading}>
+                <div class="slds-var-m-top_medium slds-align_absolute-center">
+                    <lightning-spinner size="small"></lightning-spinner>
+                </div>
+            </template>
+
+            <template if:true={records.length}>
+                <div class="slds-var-m-top_large">
+                    <lightning-datatable
+                        key-field="id"
+                        data={records}
+                        columns={columns}
+                        hide-checkbox-column
+                    ></lightning-datatable>
+                </div>
+            </template>
+
+            <template if:true={noResults}>
+                <div class="slds-var-m-top_large">No accounts found within the specified radius.</div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

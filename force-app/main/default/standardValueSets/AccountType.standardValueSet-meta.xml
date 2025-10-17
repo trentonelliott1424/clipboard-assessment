@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StandardValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sorted>false</sorted>
+    <standardValue>
+        <fullName>Chain</fullName>
+        <default>false</default>
+        <label>Chain</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Facility</fullName>
+        <default>false</default>
+        <label>Facility</label>
+    </standardValue>
+</StandardValueSet>

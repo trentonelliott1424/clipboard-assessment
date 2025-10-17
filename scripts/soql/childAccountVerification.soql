@@ -1,0 +1,9 @@
+SELECT
+ParentId,
+MAX(Parent.Name)              ParentName,
+MAX(PArent.ChainExternalId__c)          ChainId,
+COUNT(Id)                     ActualChildCount,
+MAX(Parent.ChildAccountsCount__c) StoredChildCount
+FROM Account
+WHERE ParentId != null
+GROUP BY ParentId

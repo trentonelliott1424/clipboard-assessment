@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NeedsChildCountRecalculation__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Indicates if the child account count needs to be recalculated (used to trigger record-triggered flow)</description>
+    <label>Needs Child Count Recalculation</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Checkbox</type>
+</CustomField>

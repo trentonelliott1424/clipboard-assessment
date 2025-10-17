@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SelfAssignmentReason__c</fullName>
+    <description>Reason provided by sales rep when moving ownership of an account to themselves. Required field when ownership is transferred to the current user. Users are limited to owning no more than 3 self-assigned accounts at any time.</description>
+    <externalId>false</externalId>
+    <label>Self-Assignment Reason</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PreventUserSelfAssignmentWithoutReason</fullName>
+    <active>true</active>
+    <description>Prevents users from self-assigning an account without providing a reason in the SelfAssignmentReason__c field</description>
+    <errorConditionFormula>AND(
+ISCHANGED(OwnerId),
+OwnerId = $User.Id,
+ISBLANK(SelfAssignmentReason__c)
+)</errorConditionFormula>
+    <errorDisplayField>SelfAssignmentReason__c</errorDisplayField>
+    <errorMessage>Self-Assignment Reason must be filled out when assigning the account to yourself. Use the Change Owner to Me button to reassign the account to yourself.</errorMessage>
+</ValidationRule>
